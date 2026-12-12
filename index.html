@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kanban: Görünür İş Akışı</title>
-<meta name="claude:search" content="Kanban yöntemini anlatan, yaklaşık üç dakikalık interaktif bir sunum. Toyota ve süpermarket fikrinden doğan kökeni bir zaman çizelgesiyle anlatır, raf doldurma demosu, kartları sürükleyip taşıyabileceğiniz bir Kanban panosu, dört ilke ve Kanban’ı kişisel hayatta kullanma örnekleri içerir. Kırmızı ve sarı yapışkan not renkleriyle, tam ekran slaytlar ve konuşmacı notları ile sayaç barındırır.">
+<meta name="claude:search" content="Kanban yöntemini anlatan, yaklaşık üç dakikalık interaktif bir sunum. Toyota ve süpermarket fikrinden doğan kökeni bir zaman çizelgesiyle anlatır, raf doldurma demosu, kartları sürükleyip taşıyabileceğiniz bir Kanban panosu ve Kanban’ı kişisel hayatta kullanma örnekleri içerir. Kırmızı ve sarı yapışkan not renkleriyle, tam ekran slaytlar ve konuşmacı notları ile sayaç barındırır.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&text=%E7%9C%8B%E6%9D%BF&display=swap">
@@ -115,7 +115,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #mStatus{font-family:Archivo;font-weight:800;font-size:clamp(20px,2vw,28px);min-height:2.2em}
 @media(max-width:760px){#market .wrap{grid-template-columns:minmax(0,1fr)}.can,#shelf>div:not(.can){height:60px}.row{min-height:96px;gap:6px}.shelf .edge{gap:6px}.shelf .tag{font-size:10px;padding:2px}}
 </style>
-<section class="s" id="market" data-t="30">
+<section class="s" id="market" data-t="35">
   <p class="eyebrow">Fikrin özü: çekme sistemi</p>
   <h2>Müşteri aldıkça raf dolar.<br>Fazlası değil, eksiği değil.</h2>
   <div class="wrap grow">
@@ -150,7 +150,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .pill{background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 @media(max-width:760px){.col{min-height:220px;padding:8px}.card{padding:9px;font-size:14px}}
 </style>
-<section class="s" id="board" data-t="40">
+<section class="s" id="board" data-t="50">
   <p class="eyebrow">Canlı demo</p>
   <h2>Bir Kanban panosu: kartları taşı</h2>
   <div class="bar">
@@ -162,26 +162,6 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
   <div class="cols grow" id="cols"></div>
   <p class="step">Kartı sürükle ya da tıkla: bir sonraki sütuna geçer.</p>
   <aside>Aynı fikir zamanla fabrikadan çıktı; yazılım ekiplerine ve ofis işlerine taşındı. Fabrikadaki kart, duvardaki yapışkan nota dönüştü. Bugün Kanban en çok böyle bir panoyla kullanılıyor: Yapılacak, Yapılıyor, Bitti. Her iş bir kart. Kartları ilerletiyorum. Dikkat: “Yapılıyor” sütununun bir sınırı var, aynı anda en fazla iki iş. Üçüncüyü çekmeye çalışınca pano izin vermiyor. Buna WIP sınırı denir, yani “devam eden iş” sınırı. Mesaj net: yeni işe başlamadan önce elindekini bitir. Bir kartı “Bitti”ye taşıyınca yer açılıyor ve yeni iş çekilebiliyor. Bu tam olarak süpermarket rafındaki mantık.</aside>
-</section>
-
-<!-- 5 İLKELER -->
-<style>
-#rules .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)}
-.rule{background:var(--bg2);color:var(--ink);text-align:left;padding:clamp(16px,2vw,26px);border-radius:16px;min-height:230px;display:flex;flex-direction:column;gap:12px;justify-content:flex-start;transition:background .3s,color .3s}
-.rule .n{font-family:Archivo;font-size:clamp(48px,5vw,72px);font-weight:900;color:var(--red);line-height:1}
-.rule h3{font-size:clamp(20px,2vw,28px)}
-.rule p{font-weight:400;font-size:clamp(15px,1.3vw,18px);color:var(--soft);opacity:0;transform:translateY(8px);transition:.35s}
-.rule.on{background:var(--red);color:var(--redink)}
-.rule.on .n{color:var(--redink)}
-.rule.on p{opacity:1;transform:none;color:var(--redink)}
-@media(max-width:900px){#rules .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rule{min-height:180px}}
-</style>
-<section class="s" id="rules" data-t="30">
-  <p class="eyebrow">Kanban’ın dört alışkanlığı</p>
-  <h2>Pano tek başına yetmez</h2>
-  <div class="grid grow" id="ruleGrid"></div>
-  <p class="step">Her kutuya tıkla: açıklaması açılır.</p>
-  <aside>Kanban’ı çalıştıran dört alışkanlık var. Bir: işi görselleştir, herkes aynı panoyu görsün. İki: devam eden işi sınırla, az işe başla, çok iş bitir. Üç: akışı yönet, kartların nerede takıldığına bak. Dört: sürekli iyileştir, küçük adımlarla. Toyota’dan yazılım ekiplerine, öğrencilerin ödev listesine kadar her yerde aynı dört kural geçerli.</aside>
 </section>
 
 <!-- 6 SORU -->
@@ -202,7 +182,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .tips b{color:var(--note)}
 @media(max-width:860px){#quiz .life{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="s" id="quiz" data-t="20">
+<section class="s" id="quiz" data-t="30">
   <p class="eyebrow">Peki ya senin hayatında?</p>
   <h2>Kişisel Kanban: buzdolabı kapağı yeter</h2>
   <div class="tabs" id="tabs" role="tablist"></div>
@@ -227,7 +207,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #end .src{font-size:14px;margin-top:18px;opacity:.8}
 #end .thanks{font-size:clamp(20px,2vw,28px);font-weight:700;margin-top:20px}
 </style>
-<section class="s" id="end" data-t="10">
+<section class="s" id="end" data-t="15">
   <blockquote>Sadece gerekeni, gerektiği anda, gerektiği kadar.</blockquote>
   <cite>Taiichi Ohno’nun ilkesi</cite>
   <div class="sum"><span>Görselleştir</span><span>Sınırla</span><span>Akışı izle</span><span>İyileştir</span></div>
@@ -250,7 +230,7 @@ aside{display:none}
 <nav id="hud" aria-label="Sunum kontrolleri">
   <button id="prev" aria-label="Önceki slayt">←</button>
   <button id="next" aria-label="Sonraki slayt">→</button>
-  <span id="num">1 / 7</span>
+  <span id="num">1 / 6</span>
   <div id="prog"><i></i></div>
   <button id="clockBtn" aria-label="Sayacı başlat veya durdur"><span id="clock">3:00</span></button>
   <button id="fsBtn" aria-label="Tam ekran">⛶</button>
@@ -375,11 +355,6 @@ $('cols').addEventListener('pointercancel',()=>{if(drag){drag.el.classList.remov
 $('cols').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&(e.key==='Enter')){e.preventDefault();e.stopPropagation();move(c.dataset.k,+c.dataset.i,nextK[c.dataset.k]);}});
 $('reset').onclick=reset;
 reset();
-
-/* rules */
-const R=[['İşi görselleştir','Herkes aynı panoyu görür. Gizli iş kalmaz.'],['Devam eden işi sınırla','Az işe başla, çok iş bitir. Sütunlara sınır koy.'],['Akışı yönet','Kartlar nerede takılıyor? Darboğazı bul, onu çöz.'],['Sürekli iyileştir','Küçük adımlarla, düzenli olarak süreci düzelt.']];
-$('ruleGrid').innerHTML=R.map((r,i)=>`<button class="rule" aria-expanded="false"><span class="n">${i+1}</span><h3>${r[0]}</h3><p>${r[1]}</p></button>`).join('');
-$('ruleGrid').onclick=e=>{const b=e.target.closest('.rule');if(b){b.classList.toggle('on');b.setAttribute('aria-expanded',b.classList.contains('on'));}};
 
 /* personal kanban */
 const L=[
