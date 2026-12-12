@@ -53,7 +53,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
       <p class="meaning">Japonca <b>kan</b> (bakmak, görmek) + <b>ban</b> (levha) = “tabela, işaret levhası”</p>
     </div>
   </div>
-  <p class="hint">→ / boşluk: ilerle · N: konuşmacı notları · F: tam ekran</p>
+  <p class="hint">→ / boşluk: ilerle · F: tam ekran</p>
   <aside>Merhaba. Bugün size Kanban’ı anlatacağım. Kelime Japonca, “tabela” ya da “işaret levhası” demek. Yani adının kendisi bile işin özünü söylüyor: işi gözle görülür hale getirmek.</aside>
 </section>
 
@@ -245,18 +245,14 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #prog i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
 #num,#clock{font-weight:700;font-size:15px;background:var(--bg);color:var(--ink);padding:8px 12px;border-radius:9px;font-variant-numeric:tabular-nums}
 #clock.late{background:var(--red);color:var(--redink)}
-#notes{position:fixed;right:clamp(10px,2vw,24px);bottom:64px;width:min(440px,calc(100% - 20px));max-height:45vh;overflow:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px;font-size:16px;z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-#notes b{display:block;color:var(--note);margin-bottom:6px;font-size:14px}
 aside{display:none}
 </style>
-<div id="notes" hidden></div>
 <nav id="hud" aria-label="Sunum kontrolleri">
   <button id="prev" aria-label="Önceki slayt">←</button>
   <button id="next" aria-label="Sonraki slayt">→</button>
   <span id="num">1 / 7</span>
   <div id="prog"><i></i></div>
   <button id="clockBtn" aria-label="Sayacı başlat veya durdur"><span id="clock">3:00</span></button>
-  <button id="noteBtn" aria-label="Konuşmacı notları">Notlar</button>
   <button id="fsBtn" aria-label="Tam ekran">⛶</button>
 </nav>
 
@@ -274,12 +270,6 @@ S.forEach(s=>io.observe(s));
 function upd(){
   $('num').textContent=(cur+1)+' / '+S.length;
   document.querySelector('#prog i').style.width=((cur+1)/S.length*100)+'%';
-  const a=S[cur].querySelector('aside');
-  const start=S.slice(0,cur).reduce((t,s)=>t+ +s.dataset.t,0);
-  $('notes').innerHTML='';
-  const b=document.createElement('b');b.textContent='Slayt '+(cur+1)+' · hedef '+fmt(start)+' – '+fmt(start+ +S[cur].dataset.t);
-  const p=document.createElement('p');p.textContent=a?a.textContent:'';
-  $('notes').append(b,p);
 }
 $('prev').onclick=()=>go(cur-1);
 $('next').onclick=()=>go(cur+1);
@@ -288,13 +278,10 @@ addEventListener('keydown',e=>{
   const k=e.key;
   if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target===document.body)){e.preventDefault();go(cur+1);startClock();}
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1);}
-  else if(k==='n'||k==='N')toggleNotes();
   else if(k==='f'||k==='F')fs();
   else if(k==='t'||k==='T')toggleClock();
   else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
 });
-function toggleNotes(){$('notes').hidden=!$('notes').hidden;}
-$('noteBtn').onclick=toggleNotes;
 function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}}
 $('fsBtn').onclick=fs;
 
